@@ -840,6 +840,8 @@ HTML kalama_musi_pona() {
                 `<li><a href="https://youtu.be/VOSvCudF5A0" target="_blank" rel="noopener noreferrer">jan Usawi - 7 (likujo)</a></li>`,
                 `<li><a href="https://youtu.be/_0PQicdTfO8" target="_blank" rel="noopener noreferrer">Pilotredsun - Warsaw</a></li>`,
                 `<li><a href="https://youtu.be/yq-PWmsUaTU" target="_blank" rel="noopener noreferrer">Pilotredsun - Deathly</a></li>`,
+                // `<li><a href="" target="_blank" rel="noopener noreferrer">girls</a></li>`,
+                // `<li><a href="" target="_blank" rel="noopener noreferrer">back to friends</a></li>`,
             ];
 
             // https://stackoverflow.com/questions/2450954/how-to-randomize-shuffle-a-javascript-array
