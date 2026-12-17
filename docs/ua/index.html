@@ -1,0 +1,230 @@
+
+        <!DOCTYPE html>
+        <html>
+            <head>
+                <meta charset="UTF-8">
+                <title>tomo lili mi</title>
+                <link href="/style.css" rel="stylesheet">
+                <script>
+                    function goToLanguage(language) {
+                        let pathAfterLang = location.pathname.slice("/ua".length);
+                        location.pathname = `/${language}${pathAfterLang}`;
+                    }
+                </script>
+            </head>
+            <body>
+                <div class="container">
+                    <header>
+                        <h1>
+                          <a href="/ua" style="color: #ef5592;">
+                            <img class="heart" src="/images/heart.png" alt="💖">
+                            󱤗󱤞󱦐󱤀󱦆󱤀󱦑
+                            <img class="heart" src="/images/heart.png" alt="💖">
+                          </a>
+                        </h1>
+                      <div>
+                        <a href='javascript:goToLanguage(`tok`)'>
+                            󱥬󱦖󱥔
+                        </a>
+                        |
+                        
+                            українська
+                        
+                        |
+                        <a href='javascript:goToLanguage(`ru`)'>
+                            русский
+                        </a>
+                        |
+                        <a href='javascript:goToLanguage(`en`)'>
+                            English
+                        </a>
+                      </div>
+                    </header>
+
+                    
+        привіт!! моє ім'я у токі поні: касі куле Ана
+            <!-- TODO(2026-09-13 12:46:01): o pona e pakala lon ilo `sitelen-ucsur`. ni la toki ni o pona tawa lukin:
+            tok(ucsur("\\Quantiie\\ anu \\Quantt\\ anu \\Quantum One\\ anu sama  ")), --!>
+        онлайн я також використовую нікнейми Quantiie, Quantt, Quantum One чи схожі.
+        мені <span id="ageSpan"></span> років. я використовую займеники вона/її
+
+        <section>
+            <h2>
+                речі, які мені подобаються:
+            </h2>
+
+            <ul>
+                програмування, токі пона, опен-сорс/волонтерство, чай, малювання, квіти (я сама квітка до речі :3), плюшеві іграшки, милі тварини, музика
+            </ul>
+        </section>
+
+        <!-- <section>
+            <h2>
+                чим я займаюся:
+            </h2>
+            <ul>
+                <li>
+                починаючи з 2026 я розробляю
+                <a href="https://neome-app.com" target="_blank" rel="noopener noreferrer">
+                    додаток NEOME
+                </a>
+                </li>
+            </ul>
+        </section> -->
+
+        <section>
+            <h2>
+                інші сторінки:
+            </h2>
+            <ul>
+                <li>
+                    <a href="ijo-sin">
+                        блог:
+                    </a>
+                    тут я публікую те, що мені подобається :3
+                </li>
+
+                <li>
+                    <a href="kalama-musi-pona">
+                        мій плейлист:
+                    </a>
+                    пісні, які я часто слушаю
+                </li>
+
+                <li>
+                    <a href="jan-pona-pi-ilo-jutu">
+                        гарні каналі:
+                    </a>
+                    youtube каналы на которые я подписана
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>
+                мої профілі:
+            </h2>
+
+            <ul>
+                <li>
+                    <a href="https://github.com/quanttum1/" target="_blank" rel="noopener noreferrer">
+                        я quanttum1 на github
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://t.me/kasi_kule_Ana" target="_blank" rel="noopener noreferrer">
+                        я kasi_kule_Ana в телеграмі
+                    </a>
+                </li>
+
+                <li>
+                    <img src="/images/email/ua.png" alt="я не можу дати мій email текстом бо інакше я можу получати спам :(">
+                </li>
+            </ul>
+        </section>
+
+        <script>
+        function smallerThan5(n) {
+          if (n >= 5) throw new Error("n must be < 5");
+          let result = [];
+
+          while (n > 1) {
+            result.push('󱥮');
+            n -= 2;
+          }
+
+          if (n === 1) {
+            result.push('󱥳');
+          }
+
+          return result;
+        }
+
+        function smallerThan20(n) {
+          if (n >= 20) throw new Error("n must be < 20");
+          let result = [];
+
+          let beforeLuka = Math.floor(n / 5);
+          if (beforeLuka > 1) {
+            result = result.concat(smallerThan5(beforeLuka));
+          }
+          if (beforeLuka) {
+            result.push('󱤭');
+          }
+
+          result = result.concat(smallerThan5(n % 5));
+          return result;
+        }
+
+        function toNnppl(n) {
+          let result = [];
+
+          if (n >= 100) {
+            result.push(toNnppl(Math.floor(n / 100)));
+            result.push('ale');
+          }
+
+          n %= 100;
+
+          let beforeMute = Math.floor(n / 20);
+          if (beforeMute > 1) {
+            result = result.concat(smallerThan5(beforeMute));
+          }
+          if (beforeMute) {
+            result.push('󱤼');
+          }
+
+          result = result.concat(smallerThan20(n % 20));
+
+          if (result.length === 0) result = ['󱤂'];
+          return result.join('');
+        }
+
+        let birthday = new Date("2007-08-29");
+        let now = new Date();
+        let age = Math.floor((now - birthday) / (365.25 * 24 * 60 * 60 * 1000));
+
+        // addEventListener("load", () => {
+            ageSpan.innerText = age;
+        // });
+
+        </script>
+    
+
+                    <section>
+                      <p>
+                        󱥄󱤈󱥔󱤼 🩷
+                      </p>
+                      <div id="buttons">
+                        <a href="https://discord.gg/bFBzkvAWqc" target="_blank" rel="noopener noreferrer">
+                          <img src="https://mun.la/buttons/mapona_s.gif" alt="ma pona pi toki pona, a toki pona community on Discord" class="button">
+                        </a>
+
+                        <a href="https://discord.gg/W2HJZxPrQ8" target="_blank" rel="noopener noreferrer">
+                          <img src="https://mun.la/buttons/kamasona_s.gif" alt="kama sona, a toki pona community on Discord" class="button">
+                        </a>
+
+                        <a href="https://discord.gg/5AVHaJfKQ3" target="_blank" rel="noopener noreferrer">
+                          <img src="https://mun.la/buttons/mamun_s.gif" alt="ma mun, a toki pona community on Discord" class="button">
+                        </a>
+                      </div>
+                      <div>
+                      </div>
+
+                      <div id="sike">
+                        <div style="position:relative; width:88px;">
+                          <img src="https://sike.pona.la/assets/sike-pona.gif" style="width:100%; height:auto; image-rendering:pixelated; display:block;" alt="sike pona">
+                          <a href="https://sike.pona.la/jan/jan Luna Wani/prev.html"
+                             style="position:absolute; left:9%; top:19%; width:23%; height:65%;"></a>
+                          <a href="https://sike.pona.la/"
+                             style="position:absolute; left:39%; top:19%; width:24%; height:65%;"></a>
+                          <a href="https://sike.pona.la/jan/jan Luna Wani/next.html"
+                             style="position:absolute; left:69%; top:19%; width:23%; height:65%;"></a>
+                        </div>
+                      </div>
+                    </section>
+                </div>
+            </body>
+        </html>
+    

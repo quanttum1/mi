@@ -25,15 +25,21 @@ HTML ru(HTML translation) {
     else return NULL;
 }
 
-HTML any(HTML tok, HTML en, HTML ru) {
+HTML ua(HTML translation) {
+    if (strcmp(current_language, "ua") == 0) return strdup(translation);
+    else return NULL;
+}
+
+HTML any(HTML tok, HTML en, HTML ru, HTML ua) {
     char *result = NULL;
 
     result = tok ? tok : result;
     result = en ? en : result;
     result = ru ? ru : result;
+    result = ua ? ua : result;
 
     if (!result) {
-        printf("'%s' has no translation");
+        printf("'%s':'%s':'%s':'%s' has no translation\n", tok, en, ru, ua);
         assert(0);
     }
 
@@ -114,17 +120,21 @@ HTML layout(HTML page) {
                           </a>
                         </h1>
                       <div>
-                        %(any(tok(""), en("<a href='javascript:goToLanguage(`tok`)'>"), ru("<a href='javascript:goToLanguage(`tok`)'>")))%
+                        %(any(tok(""), en("<a href='javascript:goToLanguage(`tok`)'>"), ru("<a href='javascript:goToLanguage(`tok`)'>"), ua("<a href='javascript:goToLanguage(`tok`)'>")))%
                             %(ucsur("toki+pona"))%
-                        %(any(tok(""), en("</a>"), ru("</a>")))%
+                        %(any(tok(""), en("</a>"), ru("</a>"), ua("</a>")))%
                         |
-                        %(any(tok("<a href='javascript:goToLanguage(`ru`)'>"), en("<a href='javascript:goToLanguage(`ru`)'>"), ru("")))%
+                        %(any(tok("<a href='javascript:goToLanguage(`ua`)'>"), en("<a href='javascript:goToLanguage(`ua`)'>"), ru("<a href='javascript:goToLanguage(`ua`)'>"), ua("")))%
+                            українська
+                        %(any(tok("</a>"), en("</a>"), ru("</a>"), ua("")))%
+                        |
+                        %(any(tok("<a href='javascript:goToLanguage(`ru`)'>"), en("<a href='javascript:goToLanguage(`ru`)'>"), ru(""), ua("<a href='javascript:goToLanguage(`ru`)'>")))%
                             русский
-                        %(any(tok("</a>"), en("</a>"), ru("")))%
+                        %(any(tok("</a>"), en("</a>"), ru(""), ua("</a>")))%
                         |
-                        %(any(tok("<a href='javascript:goToLanguage(`en`)'>"), en(""), ru("<a href='javascript:goToLanguage(`en`)'>")))%
+                        %(any(tok("<a href='javascript:goToLanguage(`en`)'>"), en(""), ru("<a href='javascript:goToLanguage(`en`)'>"), ua("<a href='javascript:goToLanguage(`en`)'>")))%
                             English
-                        %(any(tok("</a>"), en(""), ru("</a>")))%
+                        %(any(tok("</a>"), en(""), ru("</a>"), ua("</a>")))%
                       </div>
                     </header>
 
@@ -173,19 +183,22 @@ HTML lipu_tomo() {
         %(any(
             tok(ucsur("toki a  mi kasi kule Ana  ma pi ilo sona la mi kepeken nimi ni kin:")),
             en("hii!! my toki pona name is kasi kule Ana."),
-            ru("привет!! моё имя в токи поне: каси куле Ана.")
+            ru("привет!! моё имя в токи поне: каси кулэ Ана."),
+            ua("привіт!! моє ім'я у токі поні: касі куле Ана")
         ))%
             <!-- TODO(2026-09-13 12:46:01): o pona e pakala lon ilo `sitelen-ucsur`. ni la toki ni o pona tawa lukin:
             tok(ucsur("\\Quantiie\\ anu \\Quantt\\ anu \\Quantum One\\ anu sama  ")), --!>
         %(any(
             tok(ucsur("\\Quantiie\\\\anu \\Quantt\\\\anu \\Quantum One\\\\anu sama  ")),
             en("online i also use these nicknames: Quantiie, Quantt, Quantum One or similar."),
-            ru("онлайн я также использую ники Quantiie, Quantt, Quantum One или похожие.")
+            ru("онлайн я также использую ники Quantiie, Quantt, Quantum One или похожие."),
+            ua("онлайн я також використовую нікнейми Quantiie, Quantt, Quantum One чи схожі.")
         ))%
         %(any(
             tok(ucsur("mi pini e tenpo \\<span id=\"ageSpan\"></span>\\ pi sike suno")),
             en("i'm <span id=\"ageSpan\"></span> years old. i use she/her pronouns"),
-            ru("мне <span id=\"ageSpan\"></span> лет. я использую местоимения она/её")
+            ru("мне <span id=\"ageSpan\"></span> лет. я использую местоимения она/её"),
+            ua("мені <span id=\"ageSpan\"></span> років. я використовую займеники вона/її")
         ))%
 
         <section>
@@ -193,15 +206,17 @@ HTML lipu_tomo() {
                 %(any(
                     tok(ucsur("ijo ni li pona tawa mi:")),
                     en("things that i like:"),
-                    ru("вещи которые мне нравятся:")
+                    ru("вещи, которые мне нравятся:"),
+                    ua("речі, які мені подобаються:")
                 ))%
             </h2>
 
             <ul>
                 %(any(
                     tok(ucsur("toki pi ilo sona  toki+pona  pali pi mani ala tan wile  telo kasi pimeja  sitelen tan luka  kasi kule  ko musi suwi  soweli suwi  kalama musi")),
-                    en("programming, <a href=\"https://tokipona.net/\" target=\"_blank\" rel=\"noopener noreferrer\">toki pona</a>, open-source/volunteering, tea, drawing, flowers, cute plushies, cute animals, music"),
-                    ru("программирование, токи пона, опен-сорс/волонтерство, чай, рисование, цветы, плюшевые игрушки, милые животные, музыка")
+                    en("programming, <a href=\"https://tokipona.net/\" target=\"_blank\" rel=\"noopener noreferrer\">toki pona</a>, open-source/volunteering, tea, drawing, flowers (i'm a flower btw :з), cute plushies, cute animals, music"),
+                    ru("программирование, токи пона, опен-сорс/волонтерство, чай, рисование, цветы (я сама цветок, кстати :3), плюшевые игрушки, милые животные, музыка"),
+                    ua("програмування, токі пона, опен-сорс/волонтерство, чай, малювання, квіти (я сама квітка до речі :3), плюшеві іграшки, милі тварини, музика")
                 ))%
             </ul>
         </section>
@@ -211,7 +226,8 @@ HTML lipu_tomo() {
                 %(any(
                     tok(ucsur("pali mi:")),
                     en("stuff i do:"),
-                    ru("чем я занимаюсь:")
+                    ru("чем я занимаюсь:"),
+                    ua("чим я займаюся:")
                 ))%
             </h2>
             <ul>
@@ -219,13 +235,15 @@ HTML lipu_tomo() {
                 %(any(
                     tok(ucsur("open li tenpo 2026 pi sike suno la mi pali e")),
                     en("since 2026 i develop"),
-                    ru("начиная с 2026, я разрабатываю")
+                    ru("начиная с 2026, я разрабатываю"),
+                    ua("починаючи з 2026 я розробляю")
                 ))%
                 <a href="https://neome-app.com" target="_blank" rel="noopener noreferrer">
                     %(any(
                         tok(ucsur("ilo Nejomi")),
                         en("the NEOME app"),
-                        ru("приложение NEOME")
+                        ru("приложение NEOME"),
+                        ua("додаток NEOME")
                     ))%
                 </a>
                 </li>
@@ -237,7 +255,8 @@ HTML lipu_tomo() {
                 %(any(
                     tok(ucsur("kulupu lipu ni la:")),
                     en("other pages:"),
-                    ru("другие страницы:")
+                    ru("другие страницы:"),
+                    ua("інші сторінки:")
                 ))%
             </h2>
             <ul>
@@ -246,13 +265,15 @@ HTML lipu_tomo() {
                         %(any(
                             tok(ucsur("ijo sin mi la")),
                             en("blog:"),
-                            ru("блог:")
+                            ru("блог:"),
+                            ua("блог:")
                         ))%
                     </a>
                     %(any(
                         tok(ucsur("mi pana e ijo pi wile mi lon ni  . wile .")),
                         en("i post whatever i want here :3"),
-                        ru("я публикую то, что мне нравится тут :3")
+                        ru("тут я публикую то, что мне нравится :3"),
+                        ua("тут я публікую те, що мені подобається :3")
                     ))%
                 </li>
 
@@ -261,13 +282,15 @@ HTML lipu_tomo() {
                         %(any(
                             tok(ucsur("kalama musi la")),
                             en("my playlist:"),
-                            ru("мой плейлист:")
+                            ru("мой плейлист:"),
+                            ua("мій плейлист:")
                         ))%
                     </a>
                     %(any(
                         tok(ucsur("kalama musi ni li pona tawa mi")),
                         en("the list of songs i listen a lot to"),
-                        ru("песни которые я часто слушаю")
+                        ru("песни, которые я часто слушаю"),
+                        ua("пісні, які я часто слушаю")
                     ))%
                 </li>
 
@@ -276,13 +299,15 @@ HTML lipu_tomo() {
                         %(any(
                             tok(ucsur("jan pona pi ilo Jutu la")),
                             en("good channels:"),
-                            ru("хорошие каналы:")
+                            ru("хорошие каналы:"),
+                            ua("гарні каналі:")
                         ))%
                     </a>
                     %(any(
                         tok(ucsur("jan ni li pali e sitelen tawa pona tawa ma Jutu")),
                         en("the list of channels i follow on youtube"),
-                        ru("youtube каналы на которые я подписана")
+                        ru("youtube канали на які я підписана"),
+                        ua("youtube каналы на которые я подписана")
                     ))%
                 </li>
             </ul>
@@ -293,7 +318,8 @@ HTML lipu_tomo() {
                 %(any(
                     tok(ucsur("mi lon ilo ante:")),
                     en("my profiles:"),
-                    ru("мои профили:")
+                    ru("мои профили:"),
+                    ua("мої профілі:")
                 ))%
             </h2>
 
@@ -303,7 +329,8 @@ HTML lipu_tomo() {
                         %(any(
                             tok(ucsur("mi [\\quanttum1\\] lon ilo Kita")),
                             en("i'm quanttum1 on github"),
-                            ru("я quanttum1 на github")
+                            ru("я quanttum1 на github"),
+                            ua("я quanttum1 на github")
                         ))%
                     </a>
                 </li>
@@ -313,7 +340,8 @@ HTML lipu_tomo() {
                         %(any(
                             tok(ucsur("mi [\\kasi_kule_Ana\\] lon ilo Telekan")),
                             en("i'm kasi_kule_Ana on telegram"),
-                            ru("я kasi_kule_Ana в телеграме")
+                            ru("я kasi_kule_Ana в телеграме"),
+                            ua("я kasi_kule_Ana в телеграмі")
                         ))%
                     </a>
                 </li>
@@ -322,7 +350,8 @@ HTML lipu_tomo() {
                     <img src="/images/email/%(strdup(current_language))%.png" alt="%(any(
                         tok("mi ken ala pana e nasin mi pi lipu ilo :( tan li ni: mi ni la ilo ala li ken pana e jaki tawa mi"),
                         en("i can't give my email as a text because i might receive spam if i do :("),
-                        ru("я не могу дать мой email текстом потому что иначе я могу получать спам :(")
+                        ru("я не могу дать мой email текстом потому что иначе я могу получать спам :("),
+                        ua("я не можу дати мій email текстом бо інакше я можу получати спам :(")
                     ))%">
                 </li>
             </ul>
@@ -393,7 +422,8 @@ HTML lipu_tomo() {
             %(any(
                 tok("ageSpan.innerText = toNnppl(age);"),
                 en("ageSpan.innerText = age;"),
-                ru("ageSpan.innerText = age;")
+                ru("ageSpan.innerText = age;"),
+                ua("ageSpan.innerText = age;")
             ))%
         // });
 
@@ -512,22 +542,34 @@ void stop_using_layout() {
 HTML ijo_sin() {
     return <>
         <!-- <section> -->
+            <h2>2026-12-17 19:15</h2>
+            %(any(
+                tok(ucsurs("mi toki Ukawina e lipu ni mi")),
+                en("i translated this site in ukrainian as well"),
+                ru("я перевела этот сайт ещё и на укранский"),
+                ua("я переклала цей сайт ще й українською. але старі пости не перекладені")
+            ))%
+        <!-- </section> -->
+
+        <section>
             <h2>2026-11-18 01:08</h2>
             %(any(
                 tok(ucsurs("o lukin e nasin ilo pi lipu ni  ona li musi  lili la ona li sama \\<a href=\"https://youtu.be/dkNv3KGOFT0\">\\nasin ni\\</a>\\ pi jan Sosin, mi lukin e ijo ona la mi wile pali e ijo sama. mute pi ilo mi li kepeken toki ilo Si, taso mi pana e lipu pi toki ilo HTML lon insa ona. sina wile lukin e ale la o tawa \\<a href=\"https://github.com/quanttum1/mi/\">\\poki pi lipu ni lon ilo Kita\\</a>\\")),
                 en("look how i generate this site. i was highly inspired by <a href=\"https://youtu.be/dkNv3KGOFT0\">this video by Tsoding</a>. most of it is in C, but i use HTML inside of it. you can see all the in <a href=\"https://github.com/quanttum1/mi/\">this repo</a>"),
-                ru("смотри как я генерирую этот сайт. этот способ был по большей части вдохновлён <a href=\"https://youtu.be/dkNv3KGOFT0\">этит видео от Tsoding</a>. большая часть кода на С, но я также использую НТМL внутри него. ты можешь посмотреть весь код в <a href=\"https://github.com/quanttum1/mi/\">этом репозитории</a>")
+                ru("смотри как я генерирую этот сайт. этот способ был по большей части вдохновлён <a href=\"https://youtu.be/dkNv3KGOFT0\">этит видео от Tsoding</a>. большая часть кода на С, но я также использую НТМL внутри него. ты можешь посмотреть весь код в <a href=\"https://github.com/quanttum1/mi/\">этом репозитории</a>"),
+                ua("смотри как я генерирую этот сайт. этот способ был по большей части вдохновлён <a href=\"https://youtu.be/dkNv3KGOFT0\">этит видео от Tsoding</a>. большая часть кода на С, но я также использую НТМL внутри него. ты можешь посмотреть весь код в <a href=\"https://github.com/quanttum1/mi/\">этом репозитории</a>")
             ))%
             <img style="width: 100%; height: auto; margin: 1em;" src="/images/nasin-ilo/1.jpg">
             <img style="width: 100%; height: auto; margin: 1em;" src="/images/nasin-ilo/2.jpg">
-        <!-- </section> -->
+        </section>
 
         <section>
             <h2>2026-11-18 01:08</h2>
             %(any(
                 tok(ucsurs("tenpo pini poka la mi kama kepeken e ilo Sito li lukin e ona lon tenpo")),
                 en("look how i generate this site. i was highly inspired by <a href=\"https://youtu.be/dkNv3KGOFT0\">this video by Tsoding</a>. most of it is in C, but i use HTML inside of it. you can see all the in <a href=\"https://github.com/quanttum1/mi/\">this repo</a>"),
-                ru("смотри как я генерирую этот сайт. этот способ был по большей части вдохновлён <a href=\"https://youtu.be/dkNv3KGOFT0\">этит видео от Tsoding</a>. большая часть кода на С, но я также использую НТМL внутри него. ты можешь посмотреть весь код в <a href=\"https://github.com/quanttum1/mi/\">этом репозитории</a>")
+                ru("смотри как я генерирую этот сайт. этот способ был по большей части вдохновлён <a href=\"https://youtu.be/dkNv3KGOFT0\">этит видео от Tsoding</a>. большая часть кода на С, но я также использую НТМL внутри него. ты можешь посмотреть весь код в <a href=\"https://github.com/quanttum1/mi/\">этом репозитории</a>"),
+                ua("смотри как я генерирую этот сайт. этот способ был по большей части вдохновлён <a href=\"https://youtu.be/dkNv3KGOFT0\">этит видео от Tsoding</a>. большая часть кода на С, но я также использую НТМL внутри него. ты можешь посмотреть весь код в <a href=\"https://github.com/quanttum1/mi/\">этом репозитории</a>")
             ))%
             <img style="width: 100%; height: auto; margin: 1em;" src="/images/nasin-ilo/1.jpg">
             <img style="width: 100%; height: auto; margin: 1em;" src="/images/nasin-ilo/2.jpg">
@@ -538,7 +580,8 @@ HTML ijo_sin() {
             %(any(
                 tok(ucsur("tenpo ni la mi pilin pi pona mute  tenpo pini mute la jan pona ala en olin ala li lon poka mi. tenpo ni la jan pon li lon a poka mi. kin la jan pi tomo pali sama kin li pona tawa mi")),
                 en("i feel very good. in the past, i felt lonely. but now i have good friends around me. people at my work are very nice too"),
-                ru("я чувствую себя очень хорошо. раньше мне было одиноко. но сейчас у меня есть хорошие друзья вокруг меня. люди на моей работе тоже очень приятные")
+                ru("я чувствую себя очень хорошо. раньше мне было одиноко. но сейчас у меня есть хорошие друзья вокруг меня. люди на моей работе тоже очень приятные"),
+                ua("я чувствую себя очень хорошо. раньше мне было одиноко. но сейчас у меня есть хорошие друзья вокруг меня. люди на моей работе тоже очень приятные")
             ))%
         </section>
 
@@ -547,7 +590,8 @@ HTML ijo_sin() {
                 %(any(
                     tok(ucsur("mi ante mute e lipu ni  tenpo pini la mi toki e pali mi taso lon ni  tenpo kama la mi toki e ijo ale pi wile mi  kin la toki pi tenpo pini li sitelen pona ala li sitelen Lasina")),
                     en("i changed this page a lot. in the past i only talked about my workings and achievements on this page. in the future i will talk about anything i want to"),
-                    ru("в прошлом на этой странице я только рассказывала про мои работы и достижения на этой странице. в будущем я буду писать о всём о чём хочу (ёщё в прошлом эта страница не была на русском, поэтому снизу только токи пона. можешь переключить на английский, если тебе так понятнее)")
+                    ru("в прошлом на этой странице я только рассказывала про мои работы и достижения на этой странице. в будущем я буду писать о всём о чём хочу (ёщё в прошлом эта страница не была на русском, поэтому снизу только токи пона. можешь переключить на английский, если тебе так понятнее)"),
+                    ua("в прошлом на этой странице я только рассказывала про мои работы и достижения на этой странице. в будущем я буду писать о всём о чём хочу (ёщё в прошлом эта страница не была на русском, поэтому снизу только токи пона. можешь переключить на английский, если тебе так понятнее)")
                 ))%
             </h2>
         </section>
@@ -559,7 +603,8 @@ HTML ijo_sin() {
             %(any(
                 tok("tenpo mun nanpa 7:"),
                 en("july:"),
-                ru("tenpo mun nanpa 7:")
+                ru("tenpo mun nanpa 7:"),
+                ua("tenpo mun nanpa 7:")
             ))%
         </b>
 
@@ -567,13 +612,15 @@ HTML ijo_sin() {
             %(any(
                 tok("<span>tenpo suno nanpa 20:</span>"),
                 en("<span>20-th:</span>"),
-                ru("<span>tenpo suno nanpa 20:</span>")
+                ru("<span>tenpo suno nanpa 20:</span>"),
+                ua("<span>tenpo suno nanpa 20:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>ilo Telekan la mi pali e ilo ni: jan li toki tawa mi kepeken lipu pi ilo sona la mi kama jo e mu lon ilo Telekan. ilo sona mi li ken ala pali la ni kin la mi kute li lukin e mu mi kepeken ilo \"<a href=\"https://healthchecks.io\">https://healthchecks.io</a>\" tawa ni</li>"),
                     en("<li>i set up a telegram bot that redirects any emails i receive. also i set up a bot that pings me if my server is down. i use <a href=\"https://healthchecks.io\">https://healthchecks.io</a> for this</li>"),
-                    ru("<li>ilo Telekan la mi pali e ilo ni: jan li toki tawa mi kepeken lipu pi ilo sona la mi kama jo e mu lon ilo Telekan. ilo sona mi li ken ala pali la ni kin la mi kute li lukin e mu mi kepeken ilo \"<a href=\"https://healthchecks.io\">https://healthchecks.io</a>\" tawa ni</li>")
+                    ru("<li>ilo Telekan la mi pali e ilo ni: jan li toki tawa mi kepeken lipu pi ilo sona la mi kama jo e mu lon ilo Telekan. ilo sona mi li ken ala pali la ni kin la mi kute li lukin e mu mi kepeken ilo \"<a href=\"https://healthchecks.io\">https://healthchecks.io</a>\" tawa ni</li>"),
+                    ua("<li>ilo Telekan la mi pali e ilo ni: jan li toki tawa mi kepeken lipu pi ilo sona la mi kama jo e mu lon ilo Telekan. ilo sona mi li ken ala pali la ni kin la mi kute li lukin e mu mi kepeken ilo \"<a href=\"https://healthchecks.io\">https://healthchecks.io</a>\" tawa ni</li>")
                 ))%
             </ul>
         </ul>
@@ -582,13 +629,15 @@ HTML ijo_sin() {
             %(any(
                 tok("<span>tenpo suno nanpa 4:</span>"),
                 en("<span>4-th:</span>"),
-                ru("<span>tenpo suno nanpa 4:</span>")
+                ru("<span>tenpo suno nanpa 4:</span>"),
+                ua("<span>tenpo suno nanpa 4:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>mi pini e pali mute lon <a href=\"https://neome-app.com\">ilo Nejomi</a>  sina ante e ijo lon ilo nanpa wan la ante ni li kama lon ilo nanpa tu sina</li>"),
                     en("<li>i finished a big update for <a href=\"https://neome-app.com\">NEOME</a>; your devices now can syncronise</li>"),
-                    ru("<li>mi pini e pali mute lon <a href=\"https://neome-app.com\">ilo Nejomi</a>  sina ante e ijo lon ilo nanpa wan la ante ni li kama lon ilo nanpa tu sina</li>")
+                    ru("<li>mi pini e pali mute lon <a href=\"https://neome-app.com\">ilo Nejomi</a>  sina ante e ijo lon ilo nanpa wan la ante ni li kama lon ilo nanpa tu sina</li>"),
+                    ua("<li>mi pini e pali mute lon <a href=\"https://neome-app.com\">ilo Nejomi</a>  sina ante e ijo lon ilo nanpa wan la ante ni li kama lon ilo nanpa tu sina</li>")
                 ))%
             </ul>
         </ul>
@@ -597,46 +646,53 @@ HTML ijo_sin() {
             %(any(
                 tok("tenpo mun nanpa 6:"),
                 en("june:"),
-                ru("tenpo mun nanpa 6:")
+                ru("tenpo mun nanpa 6:"),
+                ua("tenpo mun nanpa 6:")
             ))%
         </b>
         <ul>
             %(any(
                 tok("<span>tenpo suno nanpa 23:</span>"),
                 en("<span>23-th:</span>"),
-                ru("<span>tenpo suno nanpa 23:</span>")
+                ru("<span>tenpo suno nanpa 23:</span>"),
+                ua("<span>tenpo suno nanpa 23:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>mi pini e tomo sona mi  aa</li>"),
                     en("<li>i finished my school!!</li>"),
-                    ru("<li>mi pini e tomo sona mi  aa</li>")
+                    ru("<li>mi pini e tomo sona mi  aa</li>"),
+                    ua("<li>mi pini e tomo sona mi  aa</li>")
                 ))%
             </ul>
 
             %(any(
                 tok("<span>tenpo suno nanpa 19:</span>"),
                 en("<span>19-th:</span>"),
-                ru("<span>tenpo suno nanpa 19:</span>")
+                ru("<span>tenpo suno nanpa 19:</span>"),
+                ua("<span>tenpo suno nanpa 19:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>mi pali e ni: lipu toki pi ilo sona li kama tawa ilo mi la mi lukin e mu lon ilo Telekan</li>"),
                     en("<li>i made it so that when i receive an email, i get a notification on Telegram</li>"),
-                    ru("<li>mi pali e ni: lipu toki pi ilo sona li kama tawa ilo mi la mi lukin e mu lon ilo Telekan</li>")
+                    ru("<li>mi pali e ni: lipu toki pi ilo sona li kama tawa ilo mi la mi lukin e mu lon ilo Telekan</li>"),
+                    ua("<li>mi pali e ni: lipu toki pi ilo sona li kama tawa ilo mi la mi lukin e mu lon ilo Telekan</li>")
                 ))%
             </ul>
 
             %(any(
                 tok("<span>tenpo suno nanpa 15:</span>"),
                 en("<span>15-th:</span>"),
-                ru("<span>tenpo suno nanpa 15:</span>")
+                ru("<span>tenpo suno nanpa 15:</span>"),
+                ua("<span>tenpo suno nanpa 15:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>mi pali e wile pana <a href=\"https://github.com/pona-la/tokipona.net/pull/22\">ni</a></li>"),
                     en("<li>i made this pull request <a href=\"https://github.com/pona-la/tokipona.net/pull/22\">this pull request</a></li>"),
-                    ru("<li>mi pali e wile pana <a href=\"https://github.com/pona-la/tokipona.net/pull/22\">ni</a></li>")
+                    ru("<li>mi pali e wile pana <a href=\"https://github.com/pona-la/tokipona.net/pull/22\">ni</a></li>"),
+                    ua("<li>mi pali e wile pana <a href=\"https://github.com/pona-la/tokipona.net/pull/22\">ni</a></li>")
                 ))%
             </ul>
         </ul>
@@ -645,98 +701,113 @@ HTML ijo_sin() {
             %(any(
                 tok("tenpo mun nanpa 5:"),
                 en("may:"),
-                ru("tenpo mun nanpa 5:")
+                ru("tenpo mun nanpa 5:"),
+                ua("tenpo mun nanpa 5:")
             ))%
         </b>
         <ul>
             %(any(
                 tok("<span>tenpo suno nanpa 24:</span>"),
                 en("<span>24-th:</span>"),
-                ru("<span>tenpo suno nanpa 24:</span>")
+                ru("<span>tenpo suno nanpa 24:</span>"),
+                ua("<span>tenpo suno nanpa 24:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>mi open pali pona  taso tenpo ni la mi wile ala toki e pali ni  :)</li>"),
                     en("<li>i started to word on something very cool, but for now i don't want to tell what it is :)</li>"),
-                    ru("<li>mi open pali pona  taso tenpo ni la mi wile ala toki e pali ni  :)</li>")
+                    ru("<li>mi open pali pona  taso tenpo ni la mi wile ala toki e pali ni  :)</li>"),
+                    ua("<li>mi open pali pona  taso tenpo ni la mi wile ala toki e pali ni  :)</li>")
                 ))%
 
                 %(any(
                     tok("<li>mi pali e wile pali <a href=\"https://github.com/netfri25/sitelen-ucsur/pull/6\">ni</a> tawa ilo pi sitelen Ukusu</li>"),
                     en("<li>i made <a href=\"https://github.com/netfri25/sitelen-ucsur/pull/6\">this PR</a> to sitelen-ucsur</li>"),
-                    ru("<li>mi pali e wile pali <a href=\"https://github.com/netfri25/sitelen-ucsur/pull/6\">ni</a> tawa ilo pi sitelen Ukusu</li>")
+                    ru("<li>mi pali e wile pali <a href=\"https://github.com/netfri25/sitelen-ucsur/pull/6\">ni</a> tawa ilo pi sitelen Ukusu</li>"),
+                    ua("<li>mi pali e wile pali <a href=\"https://github.com/netfri25/sitelen-ucsur/pull/6\">ni</a> tawa ilo pi sitelen Ukusu</li>")
                 ))%
             </ul>
 
             %(any(
                 tok("<span>tenpo suno nanpa 23:</span>"),
                 en("<span>23-th:</span>"),
-                ru("<span>tenpo suno nanpa 23:</span>")
+                ru("<span>tenpo suno nanpa 23:</span>"),
+                ua("<span>tenpo suno nanpa 23:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>mi pali e sitelen sin lon pona nimi mi  sina ken lukin e ona lon <a href=\"https://github.com/quanttum1/\">lipu mi pi ilo Kita</a></li>"),
                     en("<li>i made a new pfp, you can see it on <a href=\"https://github.com/quanttum1/\">my github</a></li>"),
-                    ru("<li>mi pali e sitelen sin lon pona nimi mi  sina ken lukin e ona lon <a href=\"https://github.com/quanttum1/\">lipu mi pi ilo Kita</a></li>")
+                    ru("<li>mi pali e sitelen sin lon pona nimi mi  sina ken lukin e ona lon <a href=\"https://github.com/quanttum1/\">lipu mi pi ilo Kita</a></li>"),
+                    ua("<li>mi pali e sitelen sin lon pona nimi mi  sina ken lukin e ona lon <a href=\"https://github.com/quanttum1/\">lipu mi pi ilo Kita</a></li>")
                 ))%
             </ul>
 
             %(any(
                 tok("<span>tenpo suno nanpa 22:</span>"),
                 en("<span>22-th:</span>"),
-                ru("<span>tenpo suno nanpa 22:</span>")
+                ru("<span>tenpo suno nanpa 22:</span>"),
+                ua("<span>tenpo suno nanpa 22:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>tenpo kama la mi kepeken ilo \"tmux\" lon tenpo mute</li>"),
                     en("<li>since now i use tmux all the time</li>"),
-                    ru("<li>tenpo kama la mi kepeken ilo \"tmux\" lon tenpo mute</li>")
+                    ru("<li>tenpo kama la mi kepeken ilo \"tmux\" lon tenpo mute</li>"),
+                    ua("<li>tenpo kama la mi kepeken ilo \"tmux\" lon tenpo mute</li>")
                 ))%
             </ul>
 
             %(any(
                 tok("<span>tenpo suno nanpa 18:</span>"),
                 en("<span>18-th:</span>"),
-                ru("<span>tenpo suno nanpa 18:</span>")
+                ru("<span>tenpo suno nanpa 18:</span>"),
+                ua("<span>tenpo suno nanpa 18:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>mi pana e wile pana<a href=\"https://github.com/netfri25/sitelen-ucsur/pull/5\">ni</a>tawa ilo pi sitelen Usisu</li>"),
                     en("<li>i made <a href=\"https://github.com/netfri25/sitelen-ucsur/pull/5\">this pull request</a> to sitelen-ucsur</li>"),
-                    ru("<li>mi pana e wile pana<a href=\"https://github.com/netfri25/sitelen-ucsur/pull/5\">ni</a>tawa ilo pi sitelen Usisu</li>")
+                    ru("<li>mi pana e wile pana<a href=\"https://github.com/netfri25/sitelen-ucsur/pull/5\">ni</a>tawa ilo pi sitelen Usisu</li>"),
+                    ua("<li>mi pana e wile pana<a href=\"https://github.com/netfri25/sitelen-ucsur/pull/5\">ni</a>tawa ilo pi sitelen Usisu</li>")
                 ))%
             </ul>
 
             %(any(
                 tok("<span>tenpo suno nanpa 15:</span>"),
                 en("<span>15-th:</span>"),
-                ru("<span>tenpo suno nanpa 15:</span>")
+                ru("<span>tenpo suno nanpa 15:</span>"),
+                ua("<span>tenpo suno nanpa 15:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>mi pona e wile pana<a href=\"https://github.com/pona-la/ma.pona.la/pull/1\">ni  </a>wile mi la ona li jaki ala lon tenpo ni</li>"),
                     en("<li>i improved <a href=\"https://github.com/pona-la/ma.pona.la/pull/1\">this PR. </a>hopefully it's better now</li>"),
-                    ru("<li>mi pona e wile pana<a href=\"https://github.com/pona-la/ma.pona.la/pull/1\">ni  </a>wile mi la ona li jaki ala lon tenpo ni</li>")
+                    ru("<li>mi pona e wile pana<a href=\"https://github.com/pona-la/ma.pona.la/pull/1\">ni  </a>wile mi la ona li jaki ala lon tenpo ni</li>"),
+                    ua("<li>mi pona e wile pana<a href=\"https://github.com/pona-la/ma.pona.la/pull/1\">ni  </a>wile mi la ona li jaki ala lon tenpo ni</li>")
                 ))%
             </ul>
 
             %(any(
                 tok("<span>tenpo suno nanpa 11:</span>"),
                 en("<span>11-th:</span>"),
-                ru("<span>tenpo suno nanpa 11:</span>")
+                ru("<span>tenpo suno nanpa 11:</span>"),
+                ua("<span>tenpo suno nanpa 11:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>mi pana e wile pana<a href=\"https://github.com/netfri25/sitelen-ucsur/pull/2\">ni</a>tawa ilo pi sitelen Jusisu</li>"),
                     en("<li>i made <a href=\"https://github.com/netfri25/sitelen-ucsur/pull/2\">this</a> PR to sitelen-ucsur</li>"),
-                    ru("<li>mi pana e wile pana<a href=\"https://github.com/netfri25/sitelen-ucsur/pull/2\">ni</a>tawa ilo pi sitelen Jusisu</li>")
+                    ru("<li>mi pana e wile pana<a href=\"https://github.com/netfri25/sitelen-ucsur/pull/2\">ni</a>tawa ilo pi sitelen Jusisu</li>"),
+                    ua("<li>mi pana e wile pana<a href=\"https://github.com/netfri25/sitelen-ucsur/pull/2\">ni</a>tawa ilo pi sitelen Jusisu</li>")
                 ))%
             </ul>
             <ul>
                 %(any(
                     tok("<li>mi pana e wile pana<a href=\"https://github.com/pona-la/ma.pona.la/pull/1\">ni</a>tawa lipu te <a href=\"https://ma.pona.la/\">ma.pona.la</a> to  taso mi sona ala e ni: ona li pona ala pona</li>"),
                     en("<li>i made <a href=\"https://github.com/pona-la/ma.pona.la/pull/1\">this PR </a>to <a href=\"https://ma.pona.la/\">ma.pona.la</a>. though, i don't know yet if it's gonna be accepted</li>"),
-                    ru("<li>mi pana e wile pana<a href=\"https://github.com/pona-la/ma.pona.la/pull/1\">ni</a>tawa lipu te <a href=\"https://ma.pona.la/\">ma.pona.la</a> to  taso mi sona ala e ni: ona li pona ala pona</li>")
+                    ru("<li>mi pana e wile pana<a href=\"https://github.com/pona-la/ma.pona.la/pull/1\">ni</a>tawa lipu te <a href=\"https://ma.pona.la/\">ma.pona.la</a> to  taso mi sona ala e ni: ona li pona ala pona</li>"),
+                    ua("<li>mi pana e wile pana<a href=\"https://github.com/pona-la/ma.pona.la/pull/1\">ni</a>tawa lipu te <a href=\"https://ma.pona.la/\">ma.pona.la</a> to  taso mi sona ala e ni: ona li pona ala pona</li>")
                 ))%
             </ul>
             <br>
@@ -744,13 +815,15 @@ HTML ijo_sin() {
             %(any(
                 tok("<span>tenpo suno nanpa 8:</span>"),
                 en("<span>8-th:</span>"),
-                ru("<span>tenpo suno nanpa 8:</span>")
+                ru("<span>tenpo suno nanpa 8:</span>"),
+                ua("<span>tenpo suno nanpa 8:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>mi kama jo e wile pana<a href=\"https://github.com/quanttum1/meowfiles/pull/2\">ni</a>  mi pana e ona tawa poki mi</li>"),
                     en("<li>i accepted <a href=\"https://github.com/quanttum1/meowfiles/pull/2\">this PR </a>to my repository</li>"),
-                    ru("<li>mi kama jo e wile pana<a href=\"https://github.com/quanttum1/meowfiles/pull/2\">ni</a>  mi pana e ona tawa poki mi</li>")
+                    ru("<li>mi kama jo e wile pana<a href=\"https://github.com/quanttum1/meowfiles/pull/2\">ni</a>  mi pana e ona tawa poki mi</li>"),
+                    ua("<li>mi kama jo e wile pana<a href=\"https://github.com/quanttum1/meowfiles/pull/2\">ni</a>  mi pana e ona tawa poki mi</li>")
                 ))%
             </ul>
             <br>
@@ -758,13 +831,15 @@ HTML ijo_sin() {
             %(any(
                 tok("<span>tenpo suno nanpa 6:</span>"),
                 en("<span>6-th:</span>"),
-                ru("<span>tenpo suno nanpa 6:</span>")
+                ru("<span>tenpo suno nanpa 6:</span>"),
+                ua("<span>tenpo suno nanpa 6:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>mi lon e lipu mi pi jan wan tawa https://jan-luna-wani.li.pona.la/</li>"),
                     en("<li>i hosted my personal website on https://jan-luna-wani.li.pona.la/</li>"),
-                    ru("<li>mi lon e lipu mi pi jan wan tawa https://jan-luna-wani.li.pona.la/</li>")
+                    ru("<li>mi lon e lipu mi pi jan wan tawa https://jan-luna-wani.li.pona.la/</li>"),
+                    ua("<li>mi lon e lipu mi pi jan wan tawa https://jan-luna-wani.li.pona.la/</li>")
                 ))%
             </ul>
             <br>
@@ -772,20 +847,23 @@ HTML ijo_sin() {
             %(any(
                 tok("<span>tenpo suno nanpa 4:</span>"),
                 en("<span>4-th:</span>"),
-                ru("<span>tenpo suno nanpa 4:</span>")
+                ru("<span>tenpo suno nanpa 4:</span>"),
+                ua("<span>tenpo suno nanpa 4:</span>")
             ))%
             <ul>
                 %(any(
                     tok("<li>ilo sitelen mi li ken pana e sitelen Jusisu tawa mi  ilo mi li kepeken ilo<a href=\"https://github.com/netfri25/sitelen-ucsur\">ni</a>lon insa</li>"),
                     en("<li>i made a script to get sitelen UCSUR</li>"),
-                    ru("<li>ilo sitelen mi li ken pana e sitelen Jusisu tawa mi  ilo mi li kepeken ilo<a href=\"https://github.com/netfri25/sitelen-ucsur\">ni</a>lon insa</li>")
+                    ru("<li>ilo sitelen mi li ken pana e sitelen Jusisu tawa mi  ilo mi li kepeken ilo<a href=\"https://github.com/netfri25/sitelen-ucsur\">ni</a>lon insa</li>"),
+                    ua("<li>ilo sitelen mi li ken pana e sitelen Jusisu tawa mi  ilo mi li kepeken ilo<a href=\"https://github.com/netfri25/sitelen-ucsur\">ni</a>lon insa</li>")
                 ))%
             </ul>
             <ul>
                 %(any(
                     tok("<li>mi pali e te API to lili mute tawa ilo monsi pi pali kulupu mi  mi pilin pona ala tan pali ni tan ni: mi kepeken ilo Semini  kin la ni li wile e tenpo mute a</li>"),
                     en("<li>i worked on API for our group project</li>"),
-                    ru("<li>mi pali e te API to lili mute tawa ilo monsi pi pali kulupu mi  mi pilin pona ala tan pali ni tan ni: mi kepeken ilo Semini  kin la ni li wile e tenpo mute a</li>")
+                    ru("<li>mi pali e te API to lili mute tawa ilo monsi pi pali kulupu mi  mi pilin pona ala tan pali ni tan ni: mi kepeken ilo Semini  kin la ni li wile e tenpo mute a</li>"),
+                    ua("<li>mi pali e te API to lili mute tawa ilo monsi pi pali kulupu mi  mi pilin pona ala tan pali ni tan ni: mi kepeken ilo Semini  kin la ni li wile e tenpo mute a</li>")
                 ))%
             </ul>
             <br>
@@ -798,7 +876,8 @@ HTML kalama_musi_pona() {
         %(any(
             tok(ucsur("kalama musi ni li pona tawa mi  sina wile lukin e kalama ale pi mama wan la o luka e nimi mama")),
             en("i like this music. if you want to see all the music by one artist, click on that artist"),
-            ru("мне нравится эта музыка. если ты хочешь увидеть всю музыку одного артиста, нажми на этого артиста")
+            ru("мне нравится эта музыка. если ты хочешь увидеть всю музыку одного артиста, нажми на этого артиста"),
+            ua("мені подобається ця музика. якщо ти хочеш подивитися усю музику одного артиста, натисни на цього артиста")
         ))%
 
 
@@ -870,7 +949,8 @@ HTML kalama_musi_pona() {
                 kalamaLipu.innerHTML = `<a href="javascript:oPanaEAle()">%(any(
                     tok(ucsur("o pana e ale")),
                     en("show all"),
-                    ru("показать всё")
+                    ru("показать всё"),
+                    ua("показати усе")
                 ))%</a>`
                 kalamaLipu.innerHTML += kalama.filter(nimiKalama => nimiKalama.startsWith(`<li><a href="javascript:oPanaEKalamaPiMamaNi('${mama}')`)).join("");
             }
@@ -886,31 +966,32 @@ HTML jan_pona_pi_ilo_jutu() {
         %(any(
             tok(ucsur("lipu ni li sina lukin e jan pona pi ilo Jutu  sitelen tawa ona li pona   mi lukin e ona   mute ona li toki Inli anu toki Lusi")),
             en("on this page you'll find channels on YouTube that i watch. most of them are in English or in Russian"),
-            ru("на этой странице ты увидишь каналы на ютубе которые я смотрю. большинство из них на английском или на русском")
+            ru("на этой странице ты увидишь каналы на ютубе которые я смотрю. большинство из них на английском или на русском"),
+            ua("на цій сторінці ти побачиш канали на ютубі які я дивлюсь. більшість з них англомовні чи російськомовні")
         ))%
 
         <section id="channelsElement">
         </section>
 
         <script>
-            let historyTag = "%(any(tok(ucsur("sona pi tenpo pini")), en("history"), ru("история")))%";
-            let russianTag = "%(any(tok(ucsur("toki Lusi")), en("russian"), ru("на русском")))%";
-            let scienceTag = "%(any(tok(ucsur("sona")), en("science"), ru("наука")))%";
-            let psychologyTag = "%(any(tok(ucsur("sona pi lawa jan")), en("psychology"), ru("психология")))%";
-            let biologyTag = "%(any(tok(ucsur("sona pi soweli pi kasi pi sama")), en("biology"), ru("биология")))%";
-            let investigationTag = "%(any(tok(ucsur("alasa sona")), en("investigation"), ru("расследование")))%";
-            let englishTag = "%(any(tok(ucsur("toki Inli")), en("english"), ru("на английском")))%";
-            let mathsTag = "%(any(tok(ucsur("sona nanpa")), en("maths"), ru("математика")))%";
-            let chemistryTag = "%(any(tok(ucsur("sona pi nasin lili")), en("chemistry"), ru("химия")))%";
-            let physicsTag = "%(any(tok(ucsur("sona lon")), en("physics"), ru("физика")))%";
-            let politicsTag = "%(any(tok(ucsur("sona pi lawa ma")), en("politics"), ru("политика")))%";
-            let aiTag = "%(any(tok(ucsur("sona pi jan ala")), en("ai safety"), ru("безопасность ИИ")))%";
-            let ukrainianTag = "%(any(tok(ucsur("toki Ukawina")), en("ukrainian"), ru("на украинском")))%";
-            let programmingTag = "%(any(tok(ucsur("toki pi ilo sona")), en("programming"), ru("программирование")))%";
-            let engineeringTag = "%(any(tok(ucsur("pali musi")), en("engineering"), ru("инженерия")))%";
-            let linguisticsTag = "%(any(tok(ucsur("sona toki")), en("linguistics"), ru("лингвистика")))%";
-            let personalChannelTag = "%(any(tok(ucsur("lipu jan")), en("personal channel"), ru("личный канал")))%";
-            let astronomyTag = "%(any(tok(ucsur("sona pi mun")), en("astronomy"), ru("астрономия")))%";
+            let historyTag = "%(any(        tok(ucsur("sona pi tenpo pini")),             en("history"),          ru("история"),         ua("історія")))%";
+            let russianTag = "%(any(        tok(ucsur("toki Lusi")),                      en("russian"),          ru("на русском"),      ua("російською")))%";
+            let scienceTag = "%(any(        tok(ucsur("sona")),                           en("science"),          ru("наука"),           ua("наука")))%";
+            let psychologyTag = "%(any(     tok(ucsur("sona pi lawa jan")),               en("psychology"),       ru("психология"),      ua("психологія")))%";
+            let biologyTag = "%(any(        tok(ucsur("sona pi soweli pi kasi pi sama")), en("biology"),          ru("биология"),        ua("біологія")))%";
+            let investigationTag = "%(any(  tok(ucsur("alasa sona")),                     en("investigation"),    ru("расследование"),   ua("розслідування")))%";
+            let englishTag = "%(any(        tok(ucsur("toki Inli")),                      en("english"),          ru("на английском"),   ua("англійською")))%";
+            let mathsTag = "%(any(          tok(ucsur("sona nanpa")),                     en("maths"),            ru("математика"),      ua("математика")))%";
+            let chemistryTag = "%(any(      tok(ucsur("sona pi nasin lili")),             en("chemistry"),        ru("химия"),           ua("хімія")))%";
+            let physicsTag = "%(any(        tok(ucsur("sona lon")),                       en("physics"),          ru("физика"),          ua("фізика")))%";
+            let politicsTag = "%(any(       tok(ucsur("sona pi lawa ma")),                en("politics"),         ru("политика"),        ua("політика")))%";
+            let aiTag = "%(any(             tok(ucsur("sona pi jan ala")),                en("ai safety"),        ru("безопасность ИИ"), ua("безпека ШІ")))%";
+            let ukrainianTag = "%(any(      tok(ucsur("toki Ukawina")),                   en("ukrainian"),        ru("на украинском"),   ua("українською")))%";
+            let programmingTag = "%(any(    tok(ucsur("toki pi ilo sona")),               en("programming"),      ru("программирование"),ua("програмування")))%";
+            let engineeringTag = "%(any(    tok(ucsur("pali musi")),                      en("engineering"),      ru("инженерия"),       ua("інженерія")))%";
+            let linguisticsTag = "%(any(    tok(ucsur("sona toki")),                      en("linguistics"),      ru("лингвистика"),     ua("лінгвістика")))%";
+            let personalChannelTag = "%(any(tok(ucsur("lipu jan")),                       en("personal channel"), ru("личный канал"),    ua("особистий канал")))%";
+            let astronomyTag = "%(any(      tok(ucsur("sona pi mun")),                    en("astronomy"),        ru("астрономия"),      ua("астрономія")))%";
 
             let channels = [
                 {name: "Мудреныч", id: "UCGLsHbMw8WCOB6tu0sKyG9w", tags: [russianTag, historyTag]},
@@ -981,7 +1062,7 @@ HTML jan_pona_pi_ilo_jutu() {
 
             shuffle(channels);
             channelsElement.innerHTML = channels.map(c =>
-                `<li><a href="https://www.youtube.com/channel/${c.id}" target="_blank" rel="noopener noreferrer">${c.name}</a>: ${c.tags.join("%(any(tok(ucsur("  ")), en(", "), ru(", ")))%")}</li>`
+                `<li><a href="https://www.youtube.com/channel/${c.id}" target="_blank" rel="noopener noreferrer">${c.name}</a>: ${c.tags.join("%(any(tok(ucsur("  ")), en(", "), ru(", "), ua(", ")))%")}</li>`
             ).join("\n");
         </script>
     </>;
@@ -991,7 +1072,7 @@ int main(int argc, char *argv[]) {
     begin_page_list(); {
         add_index(nanpa_wan());
         use_layout(layout); {
-            char* languages[] = { "tok", "en", "ru" };
+            char* languages[] = { "tok", "en", "ru", "ua" };
             for (size_t i = 0; i < (sizeof(languages) / sizeof(languages[0])); i++) {
                 current_language = languages[i];
                 begin_children(current_language); {
