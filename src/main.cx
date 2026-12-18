@@ -326,10 +326,17 @@ HTML lipu_tomo() {
             <ul>
                 <li>
                     %(any(
-                        tok(ucsur("mi [\\kasi_kula_ana\\] lon ilo Siko  mi lon \\<a href=\"https://discord.gg/Byqn5z9\" target=\"_blank\" rel=\"noopener noreferrer\">\\ma pona pi toki pona\\</a>\\")),
-                        en("i'm kasi_kula_ana on discord. i'm on <a href=\"https://discord.gg/Byqn5z9\" target=\"_blank\" rel=\"noopener noreferrer\">ma pona pi toki pona</a>"),
-                        ru("я kasi_kula_ana в дискорде. я есть на <a href=\"https://discord.gg/Byqn5z9\" target=\"_blank\" rel=\"noopener noreferrer\">ma pona pi toki pona</a>"),
-                        ua("я kasi_kula_ana в дискорді. я є на <a href=\"https://discord.gg/Byqn5z9\" target=\"_blank\" rel=\"noopener noreferrer\">ma pona pi toki pona</a>")
+                        tok(ucsur("mi [\\kasi_kula_ana\\] lon ilo Siko  "
+                        "mi lon \\<a href=\"https://discord.gg/Byqn5z9\" target=\"_blank\" rel=\"noopener noreferrer\">\\ma pona pi toki pona\\</a>\\")),
+
+                        en("i'm kasi_kula_ana on discord. "
+                        "i'm on <a href=\"https://discord.gg/Byqn5z9\" target=\"_blank\" rel=\"noopener noreferrer\">ma pona pi toki pona</a>"),
+
+                        ru("я kasi_kula_ana в дискорде. "
+                        "я есть на <a href=\"https://discord.gg/Byqn5z9\" target=\"_blank\" rel=\"noopener noreferrer\">ma pona pi toki pona</a>"),
+
+                        ua("я kasi_kula_ana в дискорді. "
+                        "я є на <a href=\"https://discord.gg/Byqn5z9\" target=\"_blank\" rel=\"noopener noreferrer\">ma pona pi toki pona</a>")
                     ))%
                 </li>
 
